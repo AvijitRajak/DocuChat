@@ -37,7 +37,10 @@ def generate_answer(question: str):
 
     for document, score in results:
 
-        source = document.metadata.get("source", "Unknown")
+        source = document.metadata.get(
+            "filename",
+            document.metadata.get("source", "Unknown")
+        )
         page = document.metadata.get("page")
 
         page_number = page + 1 if page is not None else "Unknown"
