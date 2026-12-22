@@ -1,7 +1,7 @@
 
 services:
   qdrant:
-    image: qdrant/qdrant:v1.20.4
+    image: qdrant/qdrant:v1.16.3
     container_name: rag-qdrant
     restart: unless-stopped
 
