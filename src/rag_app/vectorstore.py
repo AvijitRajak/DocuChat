@@ -3,6 +3,10 @@ from qdrant_client import QdrantClient
 
 from rag_app.config import settings
 
+from langchain_qdrant import QdrantVectorStore
+
+from rag_app.embeddings import get_embedding_model
+
 
 def get_qdrant_client():
 
@@ -18,3 +22,16 @@ def get_qdrant_client():
     )
 
     return client
+
+def create_vector_store(chunks):
+
+    embeddings = get_embedding_model()
+
+    vector_store = QdrantVectorStore.from_documents(
+        documents=chunks,
+        embedding=embeddings,
+        url=settings.qdrant_url,
+        collection_name=settings.qdrant_collection_name,
+    )
+
+    return vector_store
